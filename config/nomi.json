@@ -1,0 +1,223 @@
+{
+    "modes": ["normal", "expert"],
+    "dataFile": "public/data-{mode}/data.bin",
+    "indexFile": "search-data/{mode}.json.gz",
+    "reportFile": "search-data/{mode}.report.json",
+    "rankingFile": "public/data-{mode}/ranking.json",
+    "goldenFile": "golden/nomi.json",
+    "siteUrl": "https://nomi-codex.vercel.app",
+
+    "shot": {
+        "navigationTimeout": 25000,
+        "readyTimeout": 15000
+    },
+
+    "pack": {
+        "circuitItem": "i:gregtech:meta_item_1:461",
+        "tools": [
+            "o:toolScrewdriver",
+            "o:toolWrench",
+            "o:toolSaw",
+            "o:toolWireCutter",
+            "o:toolFile",
+            "o:toolKnife",
+            "o:toolHammer",
+            "o:toolMortar",
+            "o:toolCrowbar",
+            "o:toolMallet"
+        ],
+        "categoryNamespaces": ["gt"],
+        "excludedCategories": ["eio_sag"],
+        "materialNameForms": ["dust", "ingot", "gem", "plate", "nugget"],
+        "prefixes": [
+            "ingot",
+            "ingotHot",
+            "nugget",
+            "block",
+            "gem",
+            "gemChipped",
+            "gemFlawed",
+            "gemFlawless",
+            "gemExquisite",
+            "dust",
+            "dustTiny",
+            "dustSmall",
+            "dustImpure",
+            "dustPure",
+            "crushed",
+            "crushedPurified",
+            "crushedCentrifuged",
+            "ore",
+            "oreNetherrack",
+            "oreEndstone",
+            "oreGranite",
+            "oreDiorite",
+            "oreAndesite",
+            "oreBlackgranite",
+            "oreRedgranite",
+            "oreMarble",
+            "oreBasalt",
+            "oreSand",
+            "oreRedSand",
+            "oreGravel",
+            "denseOre",
+            "plate",
+            "plateDouble",
+            "plateDense",
+            "foil",
+            "stick",
+            "stickLong",
+            "round",
+            "bolt",
+            "screw",
+            "ring",
+            "spring",
+            "springSmall",
+            "wireFine",
+            "gear",
+            "gearSmall",
+            "rotor",
+            "lens",
+            "turbineBlade",
+            "frameGt",
+            "wireGtSingle",
+            "wireGtDouble",
+            "wireGtQuadruple",
+            "wireGtOctal",
+            "wireGtHex",
+            "cableGtSingle",
+            "cableGtDouble",
+            "cableGtQuadruple",
+            "cableGtOctal",
+            "cableGtHex",
+            "pipeTinyFluid",
+            "pipeSmallFluid",
+            "pipeNormalFluid",
+            "pipeLargeFluid",
+            "pipeHugeFluid",
+            "pipeQuadrupleFluid",
+            "pipeNonupleFluid",
+            "pipeSmallItem",
+            "pipeNormalItem",
+            "pipeLargeItem",
+            "pipeHugeItem",
+            "toolHeadDrill",
+            "toolHeadChainsaw",
+            "toolHeadWrench",
+            "toolHeadBuzzSaw",
+            "toolHeadScrewdriver"
+        ]
+    },
+
+    "engine": {
+        "raw": {
+            "seeds": [
+                "f:minecraft:water",
+                "f:minecraft:lava",
+                "i:minecraft:cobblestone:0",
+                "i:nomilabs:nomicoin:0",
+                "i:nomilabs:nomicoin5:0",
+                "i:nomilabs:nomicoin25:0",
+                "i:nomilabs:nomicoin100:0"
+            ],
+            "excludedPrefixStarts": ["ore", "denseOre", "crushed", "dustImpure", "dustPure"]
+        },
+
+        "recycling": {
+            "categories": [],
+            "formConversionPrefixes": ["ingot", "nugget", "block", "gem", "dust", "dustSmall", "dustTiny"],
+            "structural": {
+                "categories": ["gt:macerator", "gt:arc_furnace", "gt:extractor"],
+                "outputPrefixes": ["ingot", "nugget", "block", "gem", "dust", "dustSmall", "dustTiny"],
+                "fluids": true
+            }
+        },
+
+        "energyCategories": [
+            "gt:combustion_generator",
+            "gt:gas_turbine",
+            "gt:plasma_generator",
+            "gt:semi_fluid_generator",
+            "gt:steam_turbine",
+            "gt:naquadah_reactor_1",
+            "gt:naquadah_reactor_2"
+        ],
+
+        "sourceCategories": [
+            "gt:microverse_projector_1",
+            "gt:microverse_projector_2",
+            "gt:microverse_projector_3",
+            "gt:rock_breaker",
+            "gt:gas_collector",
+            "gt:dme_sim_chamber",
+            "gt:actualization_chamber"
+        ],
+
+        "ranking": {
+            "weights": {
+                "witness": 4,
+                "bestWitness": 2,
+                "tierDelta": 3,
+                "scripted": 1.5,
+                "uniqueness": 1,
+                "machineBackwardness": 2,
+                "cost": 0.5
+            },
+            "ancestryDepth": 3,
+            "mainCount": 2,
+            "duplicatePenalty": 1.5,
+            "materialForms": {
+                "excludedPrefixes": ["crushed", "crushedPurified", "crushedCentrifuged", "dustImpure", "dustPure"],
+                "excludedPrefixStarts": ["ore", "denseOre"],
+                "preferredPrefixes": ["ingot", "gem", "dust", "plate"]
+            }
+        },
+
+        "overrides": {},
+
+        "search": {
+            "machineAliases": {
+                "ebf": "Blast Furnace",
+                "lcr": "Large Chemical Reactor",
+                "cr": "Chemical Reactor",
+                "dt": "Distillation Tower",
+                "abs": "Alloy Blast Smelting",
+                "vf": "Vacuum Freezer",
+                "pbf": "Primitive Blast Furnace",
+                "macerator": "Pulverization",
+                "arc": "Arc Furnace",
+                "assline": "Assembly Line",
+                "circuit assembler": "Circuit Assembler",
+                "laser": "Precision Laser Engraver",
+                "engraver": "Precision Laser Engraver",
+                "hammer": "Forge Hammer",
+                "saw": "Cutting Saw",
+                "bender": "Metal Bender",
+                "press": "Forming Press",
+                "implosion": "Implosion Compressor",
+                "cracker": "Oil Cracking Unit",
+                "pyro": "Pyrolyse Oven",
+                "fusion": "Fusion Reactor",
+                "dml": "Simulation"
+            },
+            "queryAliases": {
+                "hog": "gasoline premium",
+                "high octane gasoline": "gasoline premium",
+                "microminer": "micro miner"
+            },
+            "nameAliases": {
+                "Lumium Plated Micro Mob Slayer [Tier Four and Half]": ["Micro Miner [Tier 4.5]"],
+                "Draconium Plated Micro Dragon Hunter [Tier Seven]": ["Micro Miner [Tier Seven]"],
+                "Crystal Matrix Plated Micro Leviathan Slayer [Tier Eight]": ["Micro Miner [Tier Eight]"],
+                "Trinium Plated Micro Excavator [Tier Eight and Half]": ["Micro Miner [Tier 8.5]"],
+                "Eternium Plated Micro Sun Eater [Tier Nine]": ["Micro Miner [Tier Nine]"],
+                "Neutronium Plated Micro Universe Harvester [Tier Ten]": ["Micro Miner [Tier Ten]"],
+                "Stabilized Lumium Plated Micro Mob Slayer [Tier Four and Half]": ["Stabilized Micro Miner [Tier 4.5]"],
+                "Stabilized Draconium Plated Micro Dragon Hunter [Tier Seven]": ["Stabilized Micro Miner [Tier Seven]"],
+                "Stabilized Crystal Matrix Plated Micro Leviathan Slayer [Tier Eight]": [
+                    "Stabilized Micro Miner [Tier Eight]"
+                ]
+            }
+        }
+    }
+}

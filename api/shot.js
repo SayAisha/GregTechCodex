@@ -1,3 +1,5 @@
-import { createShotHandler } from "../lib/shot-handler.js";
+import Services from "../lib/server/Services.js";
 
-export default createShotHandler("nomi");
+export default function handler(req, res) {
+    return Services.get().shot.handle(req, res);
+}

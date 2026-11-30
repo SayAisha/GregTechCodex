@@ -1,0 +1,95 @@
+{
+    "cases": [
+        {
+            "query": "steel ingot",
+            "topMachines": ["Primitive Blast Furnace", "Blast Furnace"],
+            "note": "Early steel: iron and coal coke in the Primitive Blast Furnace",
+            "confirmed": false
+        },
+        {
+            "query": "stainless steel ingot",
+            "topMachines": ["Blast Furnace"],
+            "topInputs": ["Stainless Steel Dust"],
+            "confirmed": false
+        },
+        {
+            "query": "polyethylene",
+            "topMachines": ["Large Chemical Reactor", "Chemical Reactor"],
+            "topInputs": ["Ethylene"],
+            "note": "The material name opens Polyethylene's entry form, the fluid made from ethylene and air",
+            "confirmed": false
+        },
+        {
+            "query": "sulfuric acid",
+            "topMachines": ["Large Chemical Reactor", "Chemical Reactor"],
+            "notTopRoles": ["recycle", "byproduct"],
+            "confirmed": false
+        },
+        {
+            "query": "naquadah ore",
+            "topMachines": ["Mission (MK II)"],
+            "note": "Only Micro Miners make Naquadah Ore",
+            "confirmed": false
+        },
+        {
+            "query": "dense iron ore",
+            "topMachines": ["Mission (MK I)"],
+            "confirmed": false
+        },
+        {
+            "query": "iridium dust",
+            "topMachines": ["Large Chemical Reactor", "Chemical Reactor"],
+            "topInputs": ["Iridium Chloride Dust"],
+            "confirmed": false
+        },
+        {
+            "query": "titanium ingot ebf",
+            "topMachines": ["Blast Furnace"],
+            "hotChain": true,
+            "note": "The ingot is cooled from the hot ingot, so the EBF filter shows the hot ingot's EBF step",
+            "confirmed": false
+        },
+        {
+            "query": "titanium ingot",
+            "topMachines": ["Vacuum Freezer"],
+            "confirmed": false
+        },
+        {
+            "query": "good electronic circuit",
+            "topMachines": ["Circuit Assembler", "Crafting"],
+            "confirmed": false
+        },
+        {
+            "query": "micro miner tier 1",
+            "topMachines": ["Crafting"],
+            "topInputs": ["Basic Micro Miner Guidance System"],
+            "confirmed": false
+        },
+        {
+            "query": "glass",
+            "topMachines": ["Furnace"],
+            "topInputs": ["Sand"],
+            "confirmed": false
+        },
+        {
+            "query": "steel dust",
+            "notTopRoles": ["recycle"],
+            "notTopMachines": ["Centrifuge", "Electrolyzer"],
+            "note": "Centrifuging Damascus, Electrical or Black Steel only gives back the steel they were made from",
+            "confirmed": false
+        },
+        {
+            "query": "steel ingot",
+            "mode": "expert",
+            "topMachines": ["Primitive Blast Furnace", "Alloy Smelter", "Blast Furnace"],
+            "confirmed": false
+        },
+        {
+            "query": "titanium ingot ebf",
+            "mode": "expert",
+            "topMachines": ["Blast Furnace"],
+            "hotChain": true,
+            "confirmed": false
+        }
+    ]
+}

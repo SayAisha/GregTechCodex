@@ -45,27 +45,32 @@ export class Repository {
         }
     }
     GetById(id) {
-        if (!id)
-            return null;
+        if (!id) return null;
         var idCode = id.charCodeAt(0);
-        var type = idCode == charCodeItem ? Item : idCode == charCodeFluid ? Fluid : idCode == charCodeRecipe ? Recipe : OreDict;
-        if (!this.objectPositionMap[id])
-            return null;
+        var type =
+            idCode == charCodeItem
+                ? Item
+                : idCode == charCodeFluid
+                  ? Fluid
+                  : idCode == charCodeRecipe
+                    ? Recipe
+                    : OreDict;
+        if (!this.objectPositionMap[id]) return null;
         return this.GetObject(this.objectPositionMap[id], type);
     }
     ObjectMatchQueryBits(query, pointer) {
         var arr = query.indexBits;
         for (var i = 0; i < 4; i++) {
-            if ((this.elements[pointer + i] & arr[i]) !== arr[i])
-                return false;
+            if ((this.elements[pointer + i] & arr[i]) !== arr[i]) return false;
         }
         return true;
     }
     GetString(pointer) {
         var _a;
-        if (pointer == -1)
-            return null;
-        return (_a = this.objects[pointer]) !== null && _a !== void 0 ? _a : (this.objects[pointer] = this.ReadString(pointer));
+        if (pointer == -1) return null;
+        return (_a = this.objects[pointer]) !== null && _a !== void 0
+            ? _a
+            : (this.objects[pointer] = this.ReadString(pointer));
     }
     ReadString(pointer) {
         var length = this.elements[pointer];
@@ -74,7 +79,9 @@ export class Repository {
     }
     GetSlice(pointer) {
         var _a;
-        return (_a = this.objects[pointer]) !== null && _a !== void 0 ? _a : (this.objects[pointer] = this.ReadSlice(pointer));
+        return (_a = this.objects[pointer]) !== null && _a !== void 0
+            ? _a
+            : (this.objects[pointer] = this.ReadSlice(pointer));
     }
     ReadSlice(pointer) {
         var length = this.elements[pointer];
@@ -82,30 +89,25 @@ export class Repository {
     }
     GetObject(pointer, prototype) {
         var _a;
-        if (pointer === -1)
-            return null;
-        return (_a = this.objects[pointer]) !== null && _a !== void 0 ? _a : (this.objects[pointer] = this.ReadObject(pointer, prototype));
+        if (pointer === -1) return null;
+        return (_a = this.objects[pointer]) !== null && _a !== void 0
+            ? _a
+            : (this.objects[pointer] = this.ReadObject(pointer, prototype));
     }
     ReadObject(pointer, prototype) {
         return new prototype(this, pointer);
     }
     GetObjectIfMatchingSearch(query, pointer, prototype) {
-        if (query === null)
-            return this.GetObject(pointer, prototype);
-        if (!this.ObjectMatchQueryBits(query, pointer))
-            return null;
+        if (query === null) return this.GetObject(pointer, prototype);
+        if (!this.ObjectMatchQueryBits(query, pointer)) return null;
         var inst = this.GetObject(pointer, prototype);
-        if (query.original.length === 1)
-            return inst;
+        if (query.original.length === 1) return inst;
         return inst.MatchSearchText(query) ? inst : null;
     }
     IsObjectMatchingSearch(obj, query) {
-        if (query === null)
-            return true;
-        if (!this.ObjectMatchQueryBits(query, obj.objectOffset))
-            return false;
-        if (query.original.length === 1)
-            return true;
+        if (query === null) return true;
+        if (!this.ObjectMatchQueryBits(query, obj.objectOffset)) return false;
+        if (query.original.length === 1) return true;
         return obj.MatchSearchText(query);
     }
 }
@@ -152,13 +154,20 @@ class SearchableObject extends MemMappedObject {
         this.id = this.GetString(4);
     }
 }
-export class RecipeObject extends SearchableObject {
-}
+export class RecipeObject extends SearchableObject {}
 export class Goods extends RecipeObject {
-    get name() { return this.GetString(5); }
-    get mod() { return this.GetString(6); }
-    get internalName() { return this.GetString(7); }
-    get iconId() { return this.GetInt(9); }
+    get name() {
+        return this.GetString(5);
+    }
+    get mod() {
+        return this.GetString(6);
+    }
+    get internalName() {
+        return this.GetString(7);
+    }
+    get iconId() {
+        return this.GetInt(9);
+    }
     get tooltip() {
         if (this._tooltip === undefined) {
             let parts = this.GetStringArray(10);
@@ -166,10 +175,18 @@ export class Goods extends RecipeObject {
         }
         return this._tooltip;
     }
-    get unlocalizedName() { return this.GetString(11); }
-    get nbt() { return this.GetString(12); }
-    get production() { return this.GetSlice(13); }
-    get consumption() { return this.GetSlice(14); }
+    get unlocalizedName() {
+        return this.GetString(11);
+    }
+    get nbt() {
+        return this.GetString(12);
+    }
+    get production() {
+        return this.GetSlice(13);
+    }
+    get consumption() {
+        return this.GetSlice(14);
+    }
     MatchSearchText(query) {
         if (query.mod !== null && !this.mod.toLowerCase().includes(query.mod)) {
             return false;
@@ -178,25 +195,40 @@ export class Goods extends RecipeObject {
     }
 }
 export class Item extends Goods {
-    get stackSize() { return this.GetInt(15); }
-    get damage() { return this.GetInt(16); }
-    get container() { return this.GetObject(17, FluidContainer); }
+    get stackSize() {
+        return this.GetInt(15);
+    }
+    get damage() {
+        return this.GetInt(16);
+    }
+    get container() {
+        return this.GetObject(17, FluidContainer);
+    }
     get tooltipDebugInfo() {
         var baseInfo = `${this.mod}:${this.internalName}:${this.damage}`;
         var nbt = this.nbt;
-        if (nbt != null)
-            baseInfo += "\n" + nbt;
+        if (nbt != null) baseInfo += "\n" + nbt;
         return baseInfo;
     }
 }
 export class FluidContainer extends MemMappedObject {
-    get fluid() { return this.GetObject(0, Fluid); }
-    get amount() { return this.GetInt(1); }
-    get empty() { return this.GetObject(2, Item); }
+    get fluid() {
+        return this.GetObject(0, Fluid);
+    }
+    get amount() {
+        return this.GetInt(1);
+    }
+    get empty() {
+        return this.GetObject(2, Item);
+    }
 }
 export class Fluid extends Goods {
-    get isGas() { return this.GetInt(15) === 1; }
-    get containers() { return this.GetSlice(16); }
+    get isGas() {
+        return this.GetInt(15) === 1;
+    }
+    get containers() {
+        return this.GetSlice(16);
+    }
     get tooltipDebugInfo() {
         return `${this.mod}:${this.internalName}`;
     }
@@ -206,7 +238,9 @@ export class OreDict extends RecipeObject {
         super(repository, offset);
         this.items = this.GetArray(5, Item);
     }
-    get name() { return this.repository.version >= 8 ? this.GetString(6) : null; }
+    get name() {
+        return this.repository.version >= 8 ? this.GetString(6) : null;
+    }
     MatchSearchText(query) {
         var items = this.items;
         for (var i = 0; i < items.length; i++) {
@@ -224,22 +258,50 @@ export class RecipeType extends MemMappedObject {
         this.defaultCrafter = this.GetObject(6, Item);
         this.multiblocks = this.GetArray(3, Item);
     }
-    get name() { return this.GetString(0); }
-    get sourceName() { return this.repository.version >= 8 ? this.GetString(7) : this.name; }
-    get category() { return this.GetString(1); }
-    get dimensions() { return this.GetSlice(2); }
-    get shapeless() { return this.GetInt(4) === 1; }
+    get name() {
+        return this.GetString(0);
+    }
+    get sourceName() {
+        return this.repository.version >= 8 ? this.GetString(7) : this.name;
+    }
+    get category() {
+        return this.GetString(1);
+    }
+    get dimensions() {
+        return this.GetSlice(2);
+    }
+    get shapeless() {
+        return this.GetInt(4) === 1;
+    }
 }
 class GtRecipe extends MemMappedObject {
-    get voltage() { return this.GetInt(0); }
-    get durationTicks() { return this.GetInt(1); }
-    get durationSeconds() { return this.GetInt(1) / 20; }
-    get durationMinutes() { return this.GetInt(1) / (20 * 60); }
-    get amperage() { return this.GetInt(2); }
-    get voltageTier() { return this.GetInt(3); }
-    get metadata() { return this.GetArray(4, GtRecipeMetadata); }
-    get circuitConflicts() { return this.GetInt(5); }
-    get specialValue() { return this.GetInt(6); }
+    get voltage() {
+        return this.GetInt(0);
+    }
+    get durationTicks() {
+        return this.GetInt(1);
+    }
+    get durationSeconds() {
+        return this.GetInt(1) / 20;
+    }
+    get durationMinutes() {
+        return this.GetInt(1) / (20 * 60);
+    }
+    get amperage() {
+        return this.GetInt(2);
+    }
+    get voltageTier() {
+        return this.GetInt(3);
+    }
+    get metadata() {
+        return this.GetArray(4, GtRecipeMetadata);
+    }
+    get circuitConflicts() {
+        return this.GetInt(5);
+    }
+    get specialValue() {
+        return this.GetInt(6);
+    }
     MetadataByKey(key, defaultValue = 0) {
         for (const metadata of this.metadata) {
             if (metadata.key === key) {
@@ -250,16 +312,20 @@ class GtRecipe extends MemMappedObject {
     }
 }
 export class GtRecipeMetadata extends MemMappedObject {
-    get key() { return this.GetString(0); }
-    get value() { return this.GetDouble(1); }
+    get key() {
+        return this.GetString(0);
+    }
+    get value() {
+        return this.GetDouble(1);
+    }
 }
 export var RecipeIoType;
 (function (RecipeIoType) {
-    RecipeIoType[RecipeIoType["ItemInput"] = 0] = "ItemInput";
-    RecipeIoType[RecipeIoType["OreDictInput"] = 1] = "OreDictInput";
-    RecipeIoType[RecipeIoType["FluidInput"] = 2] = "FluidInput";
-    RecipeIoType[RecipeIoType["ItemOutput"] = 3] = "ItemOutput";
-    RecipeIoType[RecipeIoType["FluidOutput"] = 4] = "FluidOutput";
+    RecipeIoType[(RecipeIoType["ItemInput"] = 0)] = "ItemInput";
+    RecipeIoType[(RecipeIoType["OreDictInput"] = 1)] = "OreDictInput";
+    RecipeIoType[(RecipeIoType["FluidInput"] = 2)] = "FluidInput";
+    RecipeIoType[(RecipeIoType["ItemOutput"] = 3)] = "ItemOutput";
+    RecipeIoType[(RecipeIoType["FluidOutput"] = 4)] = "FluidOutput";
 })(RecipeIoType || (RecipeIoType = {}));
 const RecipeIoTypePrototypes = [Item, OreDict, Fluid, Item, Fluid];
 export class Recipe extends SearchableObject {
@@ -267,8 +333,13 @@ export class Recipe extends SearchableObject {
         super(...arguments);
         this.recipeType = this.GetObject(6, RecipeType);
     }
-    get gtRecipe() { return this.GetObject(7, GtRecipe); }
-    get items() { var _a; return (_a = this.computedIo) !== null && _a !== void 0 ? _a : (this.computedIo = this.ComputeItems()); }
+    get gtRecipe() {
+        return this.GetObject(7, GtRecipe);
+    }
+    get items() {
+        var _a;
+        return (_a = this.computedIo) !== null && _a !== void 0 ? _a : (this.computedIo = this.ComputeItems());
+    }
     ComputeItems() {
         var slice = this.GetSlice(5);
         var elements = slice.length / 5;
@@ -285,10 +356,11 @@ export class Recipe extends SearchableObject {
                 goods: this.repository.GetObject(ptr, RecipeIoTypePrototypes[type]),
                 slot,
                 // Version 8 keeps inline integers and uses a negative pointer to an out-of-line double.
-                amount: this.repository.version >= 8 && amount < 0
-                    ? this.repository.view.getFloat64(-4 * amount, true)
-                    : amount,
-                probability: slice[index++] / (this.repository.version >= 8 ? 10_000 : 100),
+                amount:
+                    this.repository.version >= 8 && amount < 0
+                        ? this.repository.view.getFloat64(-4 * amount, true)
+                        : amount,
+                probability: slice[index++] / (this.repository.version >= 8 ? 10_000 : 100)
             };
         }
         return result;
@@ -298,12 +370,10 @@ export class Recipe extends SearchableObject {
         var count = slice.length / 5;
         for (var i = 0; i < count; i++) {
             var pointer = slice[i * 5 + 1];
-            if (!this.repository.ObjectMatchQueryBits(query, pointer))
-                continue;
+            if (!this.repository.ObjectMatchQueryBits(query, pointer)) continue;
             var objType = RecipeIoTypePrototypes[slice[i * 5]];
             var obj = this.repository.GetObject(pointer, objType);
-            if (obj.MatchSearchText(query))
-                return true;
+            if (obj.MatchSearchText(query)) return true;
         }
         return false;
     }

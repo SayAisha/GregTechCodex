@@ -1,50 +1,82 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GregTechCodex — Recipe Browser</title>
-    <link rel="stylesheet" href="app.css?v=33">
-    <link rel="stylesheet" href="assets/styles/oceu.css?v=2">
-    <link rel="icon" href="assets/images/favicon.png" type="image/png">
-</head>
-<body>
-    <div id="app">
-        <header class="topbar">
-            <div class="logo" title="Home">
-                <span class="logo-mark"></span>
-                <span class="logo-name">GREGTECH<em>CODEX</em></span>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>NomiCodex</title>
+        <meta name="description" content="Recipe browser for the Nomifactory CEu modpack, normal and expert mode." />
+        <link rel="icon" href="assets/images/favicon.png" type="image/png" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            rel="stylesheet"
+            href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap"
+        />
+        <link rel="stylesheet" href="app.css" />
+        <script>
+            // the theme is set before first paint so the page never flashes the other one
+            (() => {
+                const params = new URLSearchParams(location.search);
+                const param = params.get("theme");
+                let stored = null;
+
+                try {
+                    stored = localStorage.getItem("nomi-theme");
+                } catch {}
+
+                const preferred = stored ?? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+                const card = params.has("card");
+
+                document.documentElement.dataset.theme = param ?? (card ? "dark" : preferred);
+            })();
+        </script>
+    </head>
+    <body>
+        <header class="bar">
+            <a class="brand" href="./" aria-label="NomiCodex home">
+                <img src="assets/images/logo.png" alt="" width="28" height="28" />
+                <span>NomiCodex</span>
+            </a>
+            <div class="search" role="search">
+                <svg class="search-glyph" viewBox="0 0 16 16" aria-hidden="true">
+                    <path
+                        d="M6.5 1a5.5 5.5 0 0 1 4.38 8.82l3.65 3.65-1.06 1.06-3.65-3.65A5.5 5.5 0 1 1 6.5 1Zm0 1.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"
+                    />
+                </svg>
+                <input
+                    id="q"
+                    type="search"
+                    placeholder="Search items and fluids"
+                    autocomplete="off"
+                    spellcheck="false"
+                    role="combobox"
+                    aria-autocomplete="list"
+                    aria-expanded="false"
+                    aria-controls="q-results"
+                    aria-label="Search items and fluids"
+                />
+                <kbd aria-hidden="true">/</kbd>
+                <ul id="q-results" class="suggest" role="listbox" aria-label="Matching items" hidden></ul>
             </div>
-            <div class="cmdbar">
-                <span class="search-ico">⌕</span>
-                <input id="q" placeholder="Search items, fluids, machines…" autocomplete="off" spellcheck="false">
-                <kbd>/</kbd>
-            </div>
-            <div class="topbar-actions">
-                <select class="pack-select" id="pack" aria-label="Modpack">
-                    <option value="nomi">NomiFactory CEu</option>
-                    <option value="susy">SuperSymmetry</option>
-                </select>
-                <div class="seg" title="Pack mode">
-                    <button data-mode="normal">Normal</button>
-                    <button data-mode="expert">Expert</button>
+            <div class="bar-tools">
+                <div class="mode" role="group" aria-label="Pack mode">
+                    <button type="button" data-mode="normal">Normal</button>
+                    <button type="button" data-mode="expert">Expert</button>
                 </div>
-                <button class="iconbtn" id="theme" title="Toggle theme">☀</button>
-                <a class="iconbtn" href="https://github.com/SayAisha/GregTechCodex" target="_blank" rel="noopener" title="GitHub">⌂</a>
+                <button type="button" class="tool" id="oc-open" title="Overclock calculator">
+                    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 1 3 9h4.5L6 15l7-8.5H8.5L9.5 1Z" /></svg>
+                    <span class="tool-label">Overclock</span>
+                </button>
+                <button type="button" class="tool" id="theme" title="Switch theme" aria-label="Switch theme">
+                    <svg viewBox="0 0 16 16" aria-hidden="true">
+                        <path d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm0 1.5v10a5 5 0 0 1 0-10Z" />
+                    </svg>
+                </button>
             </div>
         </header>
-        <main class="view" id="view"></main>
-    </div>
+        <div class="tier-rule" aria-hidden="true"></div>
+        <main id="view" tabindex="-1"></main>
 
-    <!-- compat mount points for the overclock calculator module -->
-    <div id="nei" class="hidden" style="display:none"></div>
-    <div id="panels"></div>
-
-    <div id="splash">
-        <div class="ring"></div>
-        <div class="msg">Loading…</div>
-    </div>
-
-    <script type="module" src="src/app.js?v=40"></script>
-</body>
+        <script type="module" src="src/app.js"></script>
+    </body>
 </html>
