@@ -27,7 +27,12 @@
             "o:toolMallet"
         ],
         "categoryNamespaces": ["gt"],
-        "excludedCategories": ["eio_sag"],
+        "excludedCategories": ["eio_sag", "eio_alloy"],
+        "unobtainablePrefixes": [
+            "i:enderio:item_alloy_ingot:",
+            "i:enderio:item_alloy_nugget:",
+            "i:enderio:block_alloy"
+        ],
         "materialNameForms": ["dust", "ingot", "gem", "plate", "nugget"],
         "prefixes": [
             "ingot",
@@ -164,6 +169,7 @@
                 "cost": 0.5
             },
             "ancestryDepth": 3,
+            "precursorPrefixes": ["ingotHot"],
             "mainCount": 2,
             "duplicatePenalty": 1.5,
             "materialForms": {

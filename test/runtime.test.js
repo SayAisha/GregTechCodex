@@ -94,6 +94,19 @@ describe("WorkerResponses", () => {
         assert.equal(responses.findRecipe(out.recipes[0].itemId, out.recipes[0].idx + 1), recipeId("titanium_ebf"));
     });
 
+    test("opens a hot-ingot metal on its blast furnace step, then the cooling step", () => {
+        const out = responses.search("titanium ingot");
+
+        assert.equal(out.hotChain, false);
+        assert.deepEqual(
+            out.recipes.slice(0, 2).map(recipe => [recipe.type, recipe.itemId ?? null]),
+            [
+                ["Blast Furnace", "i:hot_titanium_ingot"],
+                ["Vacuum Freezer", null]
+            ]
+        );
+    });
+
     test("lists alternatives that have the asked machine", () => {
         const out = responses.search("steel ebf");
 
@@ -157,7 +170,10 @@ describe("RankingExport", () => {
                 ...miniPack.pack,
                 recipes: miniPack.pack.recipes.map((recipe, i) => ({ ...recipe, id: String(i) }))
             },
-            ranking = RankingExport.fromIndex(new RecipeIndex(new IndexBuilder(miniPack.options).build(pack).index));
+            ranking = RankingExport.fromIndex(
+                new RecipeIndex(new IndexBuilder(miniPack.options).build(pack).index),
+                []
+            );
 
         const position = id => miniPack.pack.recipes.findIndex(recipe => recipe.id === id),
             lines = ranking.items["i:steel_ingot"];

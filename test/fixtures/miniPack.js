@@ -228,6 +228,7 @@ const options = {
             cost: 0.5
         },
         ancestryDepth: 3,
+        precursorPrefixes: ["ingotHot"],
         mainCount: 2,
         duplicatePenalty: 1.5,
         materialForms: {
@@ -250,4 +251,7 @@ const materials = [
     { id: "Titanium", name: "Titanium" }
 ];
 
-export default { pack: { tag: "mini-1", mode: "normal", items, groups, recipes, materials }, options };
+export default {
+    pack: { tag: "mini-1", mode: "normal", items, groups, recipes, unobtainable: [], materials },
+    options
+};

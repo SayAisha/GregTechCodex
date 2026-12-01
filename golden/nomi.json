@@ -51,8 +51,21 @@
         },
         {
             "query": "titanium ingot",
-            "topMachines": ["Vacuum Freezer"],
+            "topMachines": ["Blast Furnace"],
+            "note": "Hot-ingot metals open on the EBF step, then the vacuum freezer",
             "confirmed": false
+        },
+        {
+            "query": "signalum ingot",
+            "topMachines": ["Blast Furnace"],
+            "note": "User: signalum ingot almost always means the EBF recipe, not the vacuum freezer or solidifier",
+            "confirmed": true
+        },
+        {
+            "query": "red alloy ingot",
+            "topMachines": ["Alloy Smelter"],
+            "note": "User: alloy-smelted ingots like red alloy keep the alloy smelter first",
+            "confirmed": true
         },
         {
             "query": "good electronic circuit",

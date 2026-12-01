@@ -19,18 +19,20 @@ export class Catalog {
         return new Catalog(mode, repo, icons, ranking);
     }
 
+    // ranking: ranking.json's ranked lines per item, and the recipes of machines the pack doesn't have
     constructor(mode, repo, icons, ranking) {
         this.mode = mode;
         this.repo = repo;
         this.icons = icons;
-        this.ranking = ranking;
+        this.ranking = ranking.items;
+        this.hidden = new Set(ranking.hidden.map(idx => repo.recipes[idx]));
 
         this.entries = [...this._entriesOf(repo.items, Item), ...this._entriesOf(repo.fluids, Fluid)];
         this.entriesById = new Map(this.entries.map(entry => [entry.id, entry]));
     }
 
     get recipeCount() {
-        return this.repo.recipes.length;
+        return this.repo.recipes.length - this.hidden.size;
     }
 
     goods(id) {
@@ -53,7 +55,7 @@ export class Catalog {
         const lines = (this.ranking[goods.id] ?? []).map(line => line.map(idx => this.repo.recipes[idx]));
         const placed = new Set(lines.flat());
 
-        for (const ptr of goods.production) {
+        for (const ptr of this._shown(goods.production)) {
             if (!placed.has(ptr)) {
                 lines.push([ptr]);
             }
@@ -63,7 +65,7 @@ export class Catalog {
     }
 
     usedIn(goods) {
-        return Array.from(goods.consumption, ptr => this._line([ptr]));
+        return this._shown(goods.consumption).map(ptr => this._line([ptr]));
     }
 
     iconUrl(iconId) {
@@ -90,14 +92,14 @@ export class Catalog {
         const response = await fetch(`data-${mode}/ranking.json`);
 
         if (response.status === 404) {
-            return {};
+            return { items: {}, hidden: [] };
         }
 
         if (!response.ok) {
             throw new Error(`The recipe ranking failed to load (HTTP ${response.status}).`);
         }
 
-        return (await response.json()).items;
+        return await response.json();
     }
 
     static async _fetchJson(url) {
@@ -126,6 +128,10 @@ export class Catalog {
         throw failure;
     }
 
+    _shown(pointers) {
+        return Array.from(pointers).filter(ptr => !this.hidden.has(ptr));
+    }
+
     _line([ptr, ...variants]) {
         return {
             recipe: this.repo.GetObject(ptr, Recipe),
@@ -138,8 +144,8 @@ export class Catalog {
 
         for (const ptr of pointers) {
             const goods = this.repo.GetObject(ptr, prototype);
-            const madeBy = goods.production.length,
-                usedIn = goods.consumption.length;
+            const madeBy = this._shown(goods.production).length,
+                usedIn = this._shown(goods.consumption).length;
 
             // entries no recipe touches are placeholders and service items
             if (madeBy === 0 && usedIn === 0) {

@@ -47,14 +47,20 @@ describe("NomiAdapter on the normal mode data.bin", () => {
     });
 
     test("uses data.bin recipe indexes as recipe ids and leaves out machines the pack doesn't have", () => {
-        const sagMill = data.recipes.findIndex(recipe => recipe.recipeType.name === "Sag Mill");
+        const adapter = new NomiAdapter(config.pack),
+            excluded = adapter.excludedRecipes(data);
+
+        const names = new Set(
+            excluded.map(idx => `${data.recipes[idx].recipeType.name} ${data.recipes[idx].id.split(":")[1]}`)
+        );
 
         assert.equal(pack.recipes.find(recipe => recipe.id === "0").machine, data.recipes[0].recipeType.name);
+        assert.deepEqual([...names].sort(), ["Alloy Smelter eio_alloy", "Sag Mill eio_sag"]);
         assert.equal(
-            pack.recipes.some(recipe => recipe.id === String(sagMill)),
+            pack.recipes.some(recipe => excluded.includes(Number(recipe.id))),
             false
         );
-        assert.equal(pack.recipes.length, data.recipes.filter(recipe => recipe.recipeType.name !== "Sag Mill").length);
+        assert.equal(pack.recipes.length, data.recipes.length - excluded.length);
     });
 
     test("names categories after the recipe map", () => {

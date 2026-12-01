@@ -21,11 +21,14 @@ const modes = process.argv.length > 2 ? process.argv.slice(2) : config.modes;
 for (const mode of modes) {
     const started = Date.now();
 
-    const pack = new NomiAdapter(config.pack).adapt(NomiData.load(config.file("dataFile", mode)), mode),
+    const adapter = new NomiAdapter(config.pack),
+        data = NomiData.load(config.file("dataFile", mode));
+
+    const pack = adapter.adapt(data, mode),
         { index, report } = new IndexBuilder(config.engine, log).build(pack);
 
     files.writeIndex(mode, index);
-    files.writeRanking(mode, RankingExport.fromIndex(new RecipeIndex(index)));
+    files.writeRanking(mode, RankingExport.fromIndex(new RecipeIndex(index), adapter.excludedRecipes(data)));
     const reportFile = files.writeReport(mode, report);
 
     log(`Built ${index.tag} in ${((Date.now() - started) / 1000).toFixed(1)}s.`);

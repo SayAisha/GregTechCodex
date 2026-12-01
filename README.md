@@ -59,7 +59,9 @@ npm test
 match its cards) and writes, per mode:
 
 - `search-data/<mode>.json.gz`: the index `/api/search` and `/api/shot` serve (committed)
-- `public/data-<mode>/ranking.json`: `{ release, items: { <goods id>: [[recipe index, variant index, ...], ...] } }`,
+- `public/data-<mode>/ranking.json`: `{ release, hidden, items: { <goods id>: [[recipe index, variant index, ...], ...] } }`.
+  `hidden` lists the recipes of machines the pack doesn't have (`excludedCategories` in `config/nomi.json`:
+  EnderIO's Sag Mill and Alloy Smelter), which search and the site leave out. `items` holds
   each item's ranked lines in the order `/api/search` lists them, the line's recipe first and the
   near-identical recipes folded into it after it, for the site (committed). Lines `/api/search`
   borrows from the material's entry form aren't the item's recipes and stay out.
@@ -74,7 +76,7 @@ The engine lives in `lib/engine` and knows nothing about Nomi; `lib/nomi` turns 
 its input.
 
 1. **Pack format.** `NomiAdapter` turns the data into
-   `{ tag, mode, items, groups, recipes, materials }`: - `items`: `{ id, kind: "item" | "fluid", name, material, prefix }`. Ore dictionary names give
+   `{ tag, mode, items, groups, recipes, unobtainable, materials }`: - `unobtainable`: items only excluded machines make; they never count as raw. - `items`: `{ id, kind: "item" | "fluid", name, material, prefix }`. Ore dictionary names give
    prefix and material (`ingotHotTitanium`: `ingotHot` of `Titanium`, prefixes from
    `pack.prefixes`); meta items without one take the prefix from their registry name and the
    material from items of the same mod and damage; fluids take the material their registry name
@@ -124,7 +126,10 @@ inputs: [{ ref, amount, consumed }], outputs: [{ ref, amount, chance }] }`. `id`
    gained, shape rarity, machine backwardness, cost) orders them into main routes, alternatives and
    recovery, and near-identical recipes fold into variants. A material name opens the material's
    earliest really produced form, and items only made by recycling show that form's main route
-   first. `overrides` pins a recipe.
+   first. An ingot whose route cools a hot ingot of the same material (`precursorPrefixes`:
+   `ingotHot`) shows the hot ingot's EBF recipes first, then the cooling step, so `signalum ingot`
+   opens on the EBF; ingots made directly, like Red Alloy in the alloy smelter, are unaffected.
+   `overrides` pins a recipe.
 
 `golden/nomi.json` lists queries with their expected first recipe (`topMachines`, `topInputs`,
 `top`, `notTopRoles`, `notTopMachines`, `hotChain`, optional `mode`). Cases marked `"confirmed": true` and any item
